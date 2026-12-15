@@ -1,0 +1,94 @@
+{
+    "name": "Авторизация не валидный пароль ID 4",
+    "start": 1797244190637,
+    "stop": 1797244201027,
+    "stage": "finished",
+    "description": "Вводим валидный логин, не валидный пароль, проверяем всплывающее окно об ошибке",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Вводим логин: login2",
+            "start": 1797244192736,
+            "stop": 1797244192740,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Вводим не валидный пароль: login2",
+            "start": 1797244197498,
+            "stop": 1797244197499,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1797244198315,
+            "stop": 1797244198315,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "91871d45-8eb8-43ae-871b-046a0fcbabf1",
+    "historyId": "1c3ea538cae824b08b649a1be788ec5f",
+    "fullName": "ru.edu.qamid.ui.AuthTest.invalidPasswordTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "invalidPasswordTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(46)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Авторизация"
+        }
+    ]
+}

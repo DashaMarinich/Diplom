@@ -1,0 +1,198 @@
+{
+    "name": "Редактирование новостей ID 11",
+    "start": 1796798798711,
+    "stop": 1796798814221,
+    "stage": "finished",
+    "description": "Авторизация, переходим во вкладку All news, редактируем описание новости, проверяем по тексту",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Вводим логин: login2",
+            "start": 1796798800521,
+            "stop": 1796798800521,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Вводим пароль: password2",
+            "start": 1796798804853,
+            "stop": 1796798804853,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1796798805806,
+            "stop": 1796798805806,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Ожидаем загрузку главного экрана 5 сек.",
+            "start": 1796798806219,
+            "stop": 1796798806219,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на раздел All news",
+            "start": 1796798811234,
+            "stop": 1796798811234,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на карандаш",
+            "start": 1796798811630,
+            "stop": 1796798811630,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на редактировать новость на позиции: 0",
+            "start": 1796798812074,
+            "stop": 1796798812075,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Заполняем описание новости: Edit Test",
+            "start": 1796798812531,
+            "stop": 1796798812531,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку сохранить новость",
+            "start": 1796798812536,
+            "stop": 1796798812536,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем развернуть новость на позиции: 0",
+            "start": 1796798812892,
+            "stop": 1796798812892,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что новость на позиции 0 содержит описание: Edit Test",
+            "start": 1796798813294,
+            "stop": 1796798813295,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "3ea5de7b-da1e-413a-ae22-ecdee5c4bcb5",
+    "historyId": "18066920d52bb08e7f128efe13a381ff",
+    "fullName": "ru.edu.qamid.ui.NewsTest.editNewsTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.NewsTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "editNewsTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.NewsTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(47)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Раздел Новости"
+        }
+    ]
+}

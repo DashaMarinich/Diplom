@@ -1,0 +1,120 @@
+{
+    "name": "Авторизация валидные данные ID 1",
+    "start": 1796718768292,
+    "stop": 1796718780511,
+    "stage": "finished",
+    "description": "Вводим валидные логин и пароль, проверяем вход по заголовку главной страницы All news",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Вводим логин: login2",
+            "start": 1796718769785,
+            "stop": 1796718769786,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Вводим пароль: password2",
+            "start": 1796718773485,
+            "stop": 1796718773485,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1796718774252,
+            "stop": 1796718774252,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Ожидаем загрузку главного экрана 5 сек.",
+            "start": 1796718774609,
+            "stop": 1796718774610,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что заголовок содержит текст: ALL NEWS",
+            "start": 1796718779624,
+            "stop": 1796718779624,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "fa3a9d7e-0ee7-4e11-a5c8-84dce0959efa",
+    "historyId": "fb51229e13fb42e3c100ae2650aa6a5f",
+    "fullName": "ru.edu.qamid.ui.AuthTest.authorizationTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "authorizationTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(46)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Авторизация"
+        }
+    ]
+}

@@ -1,0 +1,211 @@
+{
+    "name": "Переход между вкладками ID 22",
+    "start": 1796719083640,
+    "stop": 1796719098496,
+    "stage": "finished",
+    "description": "Авторизуемся, проверяем переход между вкладками News, Main и Цитаты",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Вводим логин: login2",
+            "start": 1796719085201,
+            "stop": 1796719085201,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Вводим пароль: password2",
+            "start": 1796719088850,
+            "stop": 1796719088850,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1796719089664,
+            "stop": 1796719089664,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Ожидаем загрузку главного экрана 5 сек.",
+            "start": 1796719089997,
+            "stop": 1796719089997,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Меню",
+            "start": 1796719095011,
+            "stop": 1796719095011,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Переходим на вкладку с заголовком: News",
+            "start": 1796719095561,
+            "stop": 1796719095561,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что виден элемент с текстом: News",
+            "start": 1796719096137,
+            "stop": 1796719096137,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Меню",
+            "start": 1796719096145,
+            "stop": 1796719096145,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Переходим на вкладку с заголовком: Main",
+            "start": 1796719096635,
+            "stop": 1796719096635,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что заголовок содержит текст: ALL NEWS",
+            "start": 1796719097189,
+            "stop": 1796719097189,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Цитаты",
+            "start": 1796719097193,
+            "stop": 1796719097193,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что заголовок содержит текст: Love is all",
+            "start": 1796719097668,
+            "stop": 1796719097668,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "b5191152-1b14-41e8-ba92-31c602c04289",
+    "historyId": "d5cc6b348189b9c0955c50186d44b2d9",
+    "fullName": "ru.edu.qamid.ui.AuthTest.tabsTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "tabsTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(46)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Авторизация"
+        }
+    ]
+}

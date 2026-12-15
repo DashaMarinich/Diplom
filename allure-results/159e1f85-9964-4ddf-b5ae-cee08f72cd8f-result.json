@@ -1,0 +1,146 @@
+{
+    "name": "Раскрытие цитаты ID 7",
+    "start": 1796719309902,
+    "stop": 1796719323310,
+    "stage": "finished",
+    "description": "Авторизация, переходим в цитаты, разворачиваем первую цитату и проверяем по автору",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Вводим логин: login2",
+            "start": 1796719311503,
+            "stop": 1796719311503,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Вводим пароль: password2",
+            "start": 1796719315298,
+            "stop": 1796719315298,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1796719316145,
+            "stop": 1796719316145,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Ожидаем загрузку главного экрана 5 сек.",
+            "start": 1796719316496,
+            "stop": 1796719316496,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на кнопку Цитаты",
+            "start": 1796719321505,
+            "stop": 1796719321505,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Нажимаем на первую цитату",
+            "start": 1796719321904,
+            "stop": 1796719321904,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        },
+        {
+            "name": "Проверяем, что на экране виден текст, содержащий: Юля Капис, волонтер",
+            "start": 1796719322297,
+            "stop": 1796719322297,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "159e1f85-9964-4ddf-b5ae-cee08f72cd8f",
+    "historyId": "2ea1ba770b7e2c30c817581023939dfa",
+    "fullName": "ru.edu.qamid.ui.QuotesTest.expandQuoteTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.QuotesTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "expandQuoteTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.QuotesTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(47)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Раздел Цитаты"
+        }
+    ]
+}

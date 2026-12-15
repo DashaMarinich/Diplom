@@ -1,0 +1,68 @@
+{
+    "name": "Авторизация пустые поля логина и пароля ID 5",
+    "start": 1797245272656,
+    "stop": 1797245278336,
+    "stage": "finished",
+    "description": "Нажимаем на кнопку входа Sign me и проверяем всплывающее окно об ошибке",
+    "descriptionHtml": null,
+    "status": "passed",
+    "statusDetails": null,
+    "steps": [
+        {
+            "name": "Нажимаем на кнопку Sign in",
+            "start": 1797245274177,
+            "stop": 1797245274177,
+            "stage": "finished",
+            "description": null,
+            "descriptionHtml": null,
+            "status": "passed",
+            "statusDetails": null,
+            "steps": [],
+            "attachments": [],
+            "parameters": []
+        }
+    ],
+    "attachments": [],
+    "parameters": [],
+    "uuid": "5974123e-0ab5-4c43-a593-c613db838bc0",
+    "historyId": "bb408e7b06adedfd1016a597729d06e4",
+    "fullName": "ru.edu.qamid.ui.AuthTest.emptyLoginPasswordFieldTest",
+    "labels": [
+        {
+            "name": "package",
+            "value": "ru.edu.qamid.ui"
+        },
+        {
+            "name": "testClass",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "testMethod",
+            "value": "emptyLoginPasswordFieldTest"
+        },
+        {
+            "name": "suite",
+            "value": "ru.edu.qamid.ui.AuthTest"
+        },
+        {
+            "name": "host",
+            "value": "localhost"
+        },
+        {
+            "name": "thread",
+            "value": "Instr: androidx.test.runner.AndroidJUnitRunner(46)"
+        },
+        {
+            "name": "framework",
+            "value": "junit4"
+        },
+        {
+            "name": "language",
+            "value": "kotlin"
+        },
+        {
+            "name": "epic",
+            "value": "Авторизация"
+        }
+    ]
+}

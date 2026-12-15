@@ -1,97 +1,105 @@
 package ru.edu.qamid.ui;
 
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.contrib.DrawerMatchers.isOpen;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
-import static ru.edu.qamid.ui.TestUtils.waitFor;
-
-import androidx.test.espresso.IdlingRegistry;
-import androidx.test.espresso.ViewAssertion;
-import androidx.test.espresso.contrib.DrawerActions;
-import androidx.test.espresso.matcher.ViewMatchers;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import io.qameta.allure.android.runners.AllureAndroidJUnit4;
-import ru.edu.qamid.EspressoIdlingResources;
-import ru.edu.qamid.R;
+import io.qameta.allure.kotlin.Description;
+import io.qameta.allure.kotlin.Epic;
+import io.qameta.allure.kotlin.junit4.DisplayName;
+import pageobjects.AuthorizationScreen;
+import pageobjects.MainScreen;
+import pageobjects.NewsScreen;
+import pageobjects.QuotesScreen;
 
 @LargeTest
 @RunWith(AllureAndroidJUnit4.class)
-public class AuthTest {
+@Epic("Авторизация")
+public class AuthTest extends TestBase{
 
-    @Rule
-    public ActivityScenarioRule<AppActivity> mActivityScenarioRule =
-            new ActivityScenarioRule<>(AppActivity.class);
+    private final AuthorizationScreen authorizationScreen = new AuthorizationScreen();
+    private final MainScreen mainScreen = new MainScreen();
+    private final NewsScreen newsScreen = new NewsScreen();
+    private final QuotesScreen quotesScreen = new QuotesScreen();
 
-    String login = "login2";
-    String password = "password2";
-    String invalidLogin = "password2";
-    String toastMessage = "Something went wrong. Try again later.";
-
-    @Before
-    public void registerIdlingResources() { //Подключаемся к “счетчику”
-        IdlingRegistry.getInstance().register(EspressoIdlingResources.idlingResource);
-    }
-
-    @After
-    public void unregisterIdlingResources() { //Отключаемся от “счетчика”
-        IdlingRegistry.getInstance().unregister(EspressoIdlingResources.idlingResource);
-    }
 
 
     @Test
-    public void AuthorizationTest1() {
+    @DisplayName("Авторизация валидные данные ID 1")
+    @Description("Вводим валидные логин и пароль, проверяем вход по заголовку главной страницы All news")
+    public void authorizationTest() {
+//вход
+        authorizationScreen.enterLogin(login, password);
+//        проверка по тексту на главной странице после входа
+        authorizationScreen.checkTextAllNews("ALL NEWS");
 
-        onView(withId(R.id.login_edit_text)).perform(typeText(login),
-                closeSoftKeyboard());
-        onView(withId(R.id.password_edit_text)).perform(typeText(password),
-                closeSoftKeyboard());
-        onView(withId(R.id.enter_button)).perform(click());
-        onView(isRoot()).perform(waitFor(5000));
-        onView(withId(R.id.all_news_text_view)).check(matches(withText("ALL NEWS")));
+
 
     }
 
     @Test
-    public void ExitTest2() {
+    @DisplayName("Выход из личного кабинета ID 2")
+    @Description("Вводим валидные логин и пароль, нажимаем выход и проверяем по ID кнопки Sign in")
+    public void exitTest() {
 
-        onView(isRoot()).perform(waitFor(5000));
-        onView((withId(R.id.authorization_image_button))).perform(click());
-        onView(withText("Log out")).perform(click());
-        onView(withId(R.id.enter_button)).check(matches(isDisplayed()));
-    }
-
-
-//    @Test
-//    public void invalidLoginTest3() {
-//
-//        onView(withId(R.id.login_edit_text)).perform(typeText(invalidLogin),
-//                closeSoftKeyboard());
-//        onView(withId(R.id.password_edit_text)).perform(typeText(password),
-//                closeSoftKeyboard());
-//        onView(withId(R.id.enter_button)).perform(click());
-//        onView(withText("Something went wrong. Try again later.")).check(matches(isDisplayed()));
-//       onView(withText(toastMessage)).inRoot(new ToastMatcher()).check(matches(isDisplayed()));
-//тест падает с ошибкой в обоих вариантах проверки
-//    }
-
+        authorizationScreen.enterLogin(login, password);
+        mainScreen.logOut();
 
     }
+
+
+    @Test
+    @DisplayName("Авторизация не валидный логин ID 3")
+    @Description("Вводим не валидный логин и валидный пароль, проверяем всплывающее окно об ошибке")
+    public void invalidLoginTest() {
+        ToastCatcher.begin();
+        authorizationScreen.enterInvalidLogin(invalidLogin, password);
+        ToastCatcher.assertToastShown("Something went wrong. Try again later.", 5000);
+    }
+
+    @Test
+    @DisplayName("Авторизация не валидный пароль ID 4")
+    @Description("Вводим валидный логин, не валидный пароль, проверяем всплывающее окно об ошибке")
+    public void invalidPasswordTest(){
+        ToastCatcher.begin();
+        authorizationScreen.enterInvalidPassword(login, invalidPassword);
+        ToastCatcher.assertToastShown("Something went wrong. Try again later.", 5000);
+    }
+
+    @Test
+    @DisplayName("Авторизация пустые поля логина и пароля ID 5")
+    @Description("Нажимаем на кнопку входа Sign me и проверяем всплывающее окно об ошибке")
+    public void emptyLoginPasswordFieldTest(){
+        ToastCatcher.begin();
+        authorizationScreen.clickEnter();
+        ToastCatcher.assertToastShown("Login and password cannot be empty", 5000);
+    }
+
+    @Test
+    @DisplayName("Переход между вкладками ID 22")
+    @Description("Авторизуемся, проверяем переход между вкладками News, Main и Цитаты")
+    public void tabsTest() {
+        authorizationScreen.enterLogin(login, password);
+//        нажимаем на меню
+        newsScreen.clickMenuButton();
+//        переходим во вкладку news
+        newsScreen.clickPageTitle("News");
+//        проверка по тексту
+        mainScreen.checkTitlePage("News");
+//        нажимаем на меню
+        newsScreen.clickMenuButton();
+//        выбираем вкладку main
+        newsScreen.clickPageTitle("Main");
+//        проверяем по all news по ID
+        authorizationScreen.checkTextAllNews("ALL NEWS");
+//        переходим в цитаты
+        quotesScreen.openQuotes();
+//        проверяем по ID иконки Love is all
+        quotesScreen.checkTitle("Love is all");
+
+    }
+}
 

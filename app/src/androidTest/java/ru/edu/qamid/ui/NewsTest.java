@@ -1,217 +1,149 @@
 package ru.edu.qamid.ui;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static androidx.test.espresso.action.ViewActions.replaceText;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.contrib.RecyclerViewActions.actionOnItemAtPosition;
-import static androidx.test.espresso.matcher.RootMatchers.isDialog;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.isClickable;
-import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.Matchers.allOf;
-import static org.hamcrest.Matchers.anyOf;
-import static kotlinx.coroutines.flow.FlowKt.first;
-import static ru.edu.qamid.ui.DeleteEspressoNewsTest.childAtPosition;
-import static ru.edu.qamid.ui.TestUtils.waitFor;
 
-import androidx.test.espresso.IdlingRegistry;
-import androidx.test.espresso.contrib.RecyclerViewActions;
-import androidx.test.espresso.matcher.ViewMatchers;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import io.qameta.allure.android.runners.AllureAndroidJUnit4;
-import ru.edu.qamid.EspressoIdlingResources;
-import ru.edu.qamid.R;
+import io.qameta.allure.kotlin.Description;
+import io.qameta.allure.kotlin.Epic;
+import io.qameta.allure.kotlin.junit4.DisplayName;
+import pageobjects.AuthorizationScreen;
+import pageobjects.NewsScreen;
+import pageobjects.QuotesScreen;
 
 @LargeTest
 @RunWith(AllureAndroidJUnit4.class)
-
-public class NewsTest {
-    @Rule
-    public ActivityScenarioRule<AppActivity> mActivityScenarioRule =
-            new ActivityScenarioRule<>(AppActivity.class);
-
-    String login = "login2";
-    String password = "password2";
-
-
-    @Before
-    public void registerIdlingResources() {
-        IdlingRegistry.getInstance().register(EspressoIdlingResources.idlingResource);
-    }
-    @After
-    public void unregisterIdlingResources() {
-        IdlingRegistry.getInstance().unregister(EspressoIdlingResources.idlingResource);
-    }
+@Epic("Раздел Новости")
+public class NewsTest extends TestBase {
+    private final AuthorizationScreen authorizationScreen = new AuthorizationScreen();
+    private final NewsScreen newsScreen = new NewsScreen();
+    private final QuotesScreen quotesScreen = new QuotesScreen();
 
     @Test
-    public void MainNewsTest8() {
-//        onView(withId(R.id.login_edit_text)).perform(typeText(login),
-//                closeSoftKeyboard());
-//        onView(withId(R.id.password_edit_text)).perform(typeText(password),
-//                closeSoftKeyboard());
-//        onView(withId(R.id.enter_button)).perform(click());
-
-        onView(isRoot()).perform(waitFor(5000));
-
-        onView(withId(R.id.all_news_text_view)).perform(click());
-
+    @DisplayName("Отображение списка новостей ID 8")
+    @Description("Авторизация, переходим во вкладку All news, проверяем открытие страницы по тексту News")
+    public void mainNewsTest() {
+        authorizationScreen.enterLogin(login, password);
+        //нажимаем на all news
+        newsScreen.mainScreenNews();
+//проверяем, что открылась страница с новостями
         onView(withText("News")).check(matches(isDisplayed()));
+
     }
 
     @Test
-    public void AddNewsTest10() {
-        onView(isRoot()).perform(waitFor(5000));
+    @DisplayName("Добавление новостей ID 10")
+    @Description("Авторизация, переходи во влкдаку All news, добавляем новость, сохраняем, переходим в News, проверяем первую новость по тексту ")
+    public void addNewsTest() {
+        authorizationScreen.enterLogin(login, password);
 //переходим в all news
-        onView(withId(R.id.all_news_text_view)).perform(click());
+        newsScreen.mainScreenNews();
 //нажимаем добавить кнопка "карандаш"
-        onView(withId(R.id.news_edit_button)).perform(click());
+        newsScreen.clickPencil();
 //нажимаем на кнопкку "плюс"
-        onView(withId(R.id.add_news_image_view)).perform(click());
+        newsScreen.clickAddNewsButton();
 //нажимаем на кнопку развернуть список категории
-        onView(withId(R.id.news_category_auto_complete)).perform(click());
+        newsScreen.openNewsCategory();
 //выбрать категорию день рождения
-        onView(withText("День рождения"))
-                .inRoot(isPlatformPopup())
-                .perform(click());
+        newsScreen.selectCategory("Объявление");
 //нажимаем на дату
-        onView(withId(R.id.news_publish_date_edit_text)).perform(click());
+        newsScreen.clickDateNews();
 //ОК
-        onView(withId(android.R.id.button1))
-                .inRoot(isDialog())
-                .perform(click());
+        newsScreen.clickOkButton("OK");
 //нажимаем на время
-        onView(withId(R.id.news_publish_time_edit_text)).perform(click());
+        newsScreen.clickTimeNews();
 //ОК
-        onView(withId(android.R.id.button1))
-                .inRoot(isDialog())
-                .perform(click());
+        newsScreen.clickOkButton("OK");
 //заполняем описание
-        onView(withId(R.id.news_description_edit_text)).perform(replaceText("День рождения01"));
+        newsScreen.addDescriptionNews("Test123");
 //нажмаем сохранить
-        onView(withId(R.id.news_save_button)).perform(click());
-//нажимаем развернуть
-        onView(allOf(
-                withId(R.id.news_item_expand_image_view),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).perform(click());
-//проверка по первой карточке
-        onView(allOf(
-                withId(R.id.news_item_description_text_view),
-                withText("День рождения01"),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).check(matches(isDisplayed()));
+        newsScreen.clickSaveNews();
+        //        нажимаем на меню
+        newsScreen.clickMenuButton();
+//        переходим во вкладку news
+        newsScreen.clickPageTitle("News");
+        //нажимаем развернуть
+        newsScreen.expandNewsItem(0);
+//        проверка по первой карточке
+        newsScreen.checkNewsTitle(0, "Test123");
 
-   }
-
-    @Test
-    public void EditNewsTest11() {
-
-        onView(isRoot()).perform(waitFor(5000));
-//переходим в all news
-        onView(withId(R.id.all_news_text_view)).perform(click());
-//нажимаем добавить кнопка "карандаш"
-        onView(withId(R.id.news_edit_button)).perform(click());
-//нажимаем на редактировать новость
-        onView(allOf(
-                withId(R.id.news_item_edit_image_view),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).perform(click());
-//заменяем описание
-        onView(withId(R.id.news_description_edit_text)).perform(replaceText("Edit Test"),
-                closeSoftKeyboard());
-        onView(withId(R.id.news_save_button)).perform(click());
-//нажимаем развернуть
-        onView(allOf(
-                withId(R.id.news_item_expand_image_view),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).perform(click());
-//проверка по первой карточке
-        onView(allOf(
-                withId(R.id.news_item_description_text_view),
-                withText("Edit Test"),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).check(matches(isDisplayed()));
-
-    }
-
-//    news_sort_button ID кнопка сортировка
-//    news_filter_button ID кнопка фильтр
-    @Test
-    public void sortNewsTest18() {
-
-        onView(isRoot()).perform(waitFor(5000));
-//переходим в all news
-        onView(withId(R.id.all_news_text_view)).perform(click());
-// проверяем кликабельность
-        onView(withId(R.id.news_sort_button)).check(matches(isClickable()));
-
-    }
-
-    @Test
-    public void filterNewsTest19() {
-
-        onView(isRoot()).perform(waitFor(5000));
-
-        onView(withId(R.id.all_news_text_view)).perform(click());
-
-        onView(withId(R.id.news_filter_button)).perform(click());
-
-        onView(withId(R.id.filter_news_category_text_input_layout)).perform(click());
-
-        onView(withText("Объявление"))
-                .inRoot(isPlatformPopup())
-                .perform(click());
-
-        onView((withId(R.id.filter_news_apply_button))).perform(click());
-
-        onView(withText("Объявление")).check(matches(isDisplayed()));
-    }
-//    id	filter_news_category_text_input_layout категория
-//    id	filter_news_apply_button фильтр
-
-
-    @Test
-    public void DeleteNewsTest9() {
-        onView(isRoot()).perform(waitFor(5000));
-        //переходим в all news
-        onView(withId(R.id.all_news_text_view)).perform(click());
-//нажимаем добавить кнопка "карандаш"
-        onView(withId(R.id.news_edit_button)).perform(click());
-//проверяем, что кнопка удаления кликабельна
-        onView(allOf(
-                withId(R.id.news_item_delete_image_view),
-                isDescendantOfA(childAtPosition(withId(R.id.news_list_recycler_view), 0))
-        )).check(matches(isClickable()));
-    }
-
-    @Test
-    public void tabsTest22() {
-
-        onView(isRoot()).perform(waitFor(5000));
-        onView(withId(R.id.main_menu_image_button)).perform(click());
-        onView(withText("News")).perform(click());
-        onView(withText("News")).check(matches(isDisplayed()));
-        onView(withId(R.id.main_menu_image_button)).perform(click());
-        onView(withText("Main")).perform(click());
-        onView(withId(R.id.all_news_text_view)).check(matches(isDisplayed()));
-        onView(withId(R.id.our_mission_image_button)).perform(click());
-        onView(withId(R.id.our_mission_title_text_view)).check(matches(isDisplayed()));
-    }
 }
+
+    @Test
+    @DisplayName("Редактирование новостей ID 11")
+    @Description("Авторизация, переходим во вкладку All news, редактируем описание новости, проверяем по тексту")
+    public void editNewsTest() {
+        authorizationScreen.enterLogin(login, password);
+//переходим в all news
+        newsScreen.mainScreenNews();
+//нажимаем добавить кнопка "карандаш"
+        newsScreen.clickPencil();
+//нажимаем на редактировать новость
+        newsScreen.clickEditNewsButton(0);
+//заменяем описание
+        newsScreen.addDescriptionNews("Edit Test");
+//нажимаем сохранить
+        newsScreen.clickSaveNews();
+//нажимаем развернуть
+        newsScreen.expandNewsItem(0);
+//проверка по первой карточке
+        newsScreen.checkNewsTitle(0, "Edit Test");
+
+}
+
+
+    @Test
+    @DisplayName("Сортировка новостей ID 18")
+    @Description("Авторизация, переходим во вкладку All news, проверяем кликабельность кнопки сортировка")
+    public void sortNewsTest() {
+        authorizationScreen.enterLogin(login, password);
+//переходим в all news
+        newsScreen.mainScreenNews();
+// проверяем кликабельность
+        newsScreen.checkSortButtonClickable();
+
+    }
+//приложение перестало показывать на главной странице новости,
+// страница пустаю даже если добавть новсть сначала
+    @Test
+    @DisplayName("Фильтр новостей ID 19")
+    @Description("Авторизация, переходим во вкладку All news, нажимаем на фильтр, выбираем категорию Объявление, проверяем по тексту")
+    public void filterNewsTest() {
+        authorizationScreen.enterLogin(login, password);
+//переходим в all news
+        newsScreen.mainScreenNews();
+// нажимаем на фильтр
+        newsScreen.clickFilterNews();
+// нажимаем на категорию
+        newsScreen.clickCategory();
+// выбираем категорию
+        newsScreen.selectCategory("Объявление");
+// сохраняем
+        newsScreen.clickSaveFilter();
+// проверяем по тексту
+        newsScreen.checkFilterNewsTitle("Объявление");
+}
+
+
+    @Test
+    @DisplayName("Удаление новостей ID 9")
+    @Description("Авторизация, переходим во вкладку All news, нажимаем на карандаш, проверяем что кнопка удаления новости кликабельна")
+    public void deleteNewsTest() {
+        authorizationScreen.enterLogin(login, password);
+//переходим в all news
+        newsScreen.mainScreenNews();
+//нажимаем добавить кнопка "карандаш"
+        newsScreen.clickPencil();
+//проверяем, что кнопка удаления кликабельна
+        newsScreen.checkDeleteNewsButton(0);
+
+}
+}
+
